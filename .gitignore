@@ -1,0 +1,18 @@
+# Secrets — never commit API keys
+.env
+**/.env
+*.env.local
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Private Claude Code session data & memory
+.claude/
+
+# Generated / runtime content
+**/workspace/
+
+# OS / editor junk
+.DS_Store
+Thumbs.db

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI IDE</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <span class="brand">⬡ AI IDE</span>
+      <span class="project-name">workspace</span>
+      <div class="topbar-actions">
+        <div class="view-toggle">
+          <button id="view-code" class="view-btn active">Code</button>
+          <button id="view-preview" class="view-btn">▷ Preview</button>
+        </div>
+        <button id="new-project-btn" class="btn-primary">＋ New Project (AI)</button>
+      </div>
+    </header>
+
+    <div class="main">
+      <!-- LEFT: FILE EXPLORER -->
+      <aside class="left">
+        <div class="panel-header">
+          <span>EXPLORER</span>
+          <button id="refresh-tree" title="Refresh">⟳</button>
+        </div>
+        <div id="file-tree" class="file-tree"></div>
+      </aside>
+
+      <!-- CENTER: EDITOR + TERMINAL -->
+      <section class="center">
+        <div class="tab-bar" id="tab-bar"></div>
+        <div id="editor" class="editor"></div>
+        <div id="editor-empty" class="editor-empty">
+          <div>
+            <p class="big">Nothing open yet</p>
+            <p>Click a file on the left, or press <strong>＋ New Project (AI)</strong> to generate one.</p>
+          </div>
+        </div>
+
+        <!-- LIVE PREVIEW (overlays the editor when active) -->
+        <div id="preview-wrap" class="preview-wrap hidden">
+          <div class="preview-bar">
+            <button id="preview-refresh" title="Reload">⟳</button>
+            <select id="preview-select"></select>
+            <span id="preview-url" class="preview-url"></span>
+          </div>
+          <div id="preview-empty" class="preview-empty hidden">
+            <div>
+              <p class="big">Nothing to preview yet</p>
+              <p>Create a project with an <code>index.html</code> (via ＋ New Project or the Architect), then it shows up here.</p>
+            </div>
+          </div>
+          <iframe id="preview-frame" class="preview-frame" title="Live preview"></iframe>
+        </div>
+
+        <!-- DIFF REVIEW (overlays the editor when the AI proposes changes) -->
+        <div id="diff-wrap" class="diff-wrap hidden">
+          <div class="diff-bar">
+            <span class="diff-title">🔍 Review AI changes</span>
+            <select id="diff-select" title="Pick a file to review"></select>
+            <span id="diff-explanation" class="diff-explanation"></span>
+            <div class="diff-actions">
+              <button id="diff-reject" class="btn-ghost">✕ Reject</button>
+              <button id="diff-accept" class="btn-primary">✓ Accept all</button>
+            </div>
+          </div>
+          <div id="diff-editor" class="diff-editor"></div>
+        </div>
+
+        <div class="terminal">
+          <div class="panel-header terminal-header">
+            <span>TERMINAL</span>
+            <div class="run-controls">
+              <button id="run-btn" class="run-btn" title="Start this project's server">▶ Run</button>
+              <button id="stop-btn" class="run-btn stop hidden" title="Stop the running server">■ Stop</button>
+            </div>
+          </div>
+          <div id="terminal-output" class="terminal-output"></div>
+          <div class="terminal-input-row">
+            <span class="prompt">workspace&gt;</span>
+            <input id="terminal-input" class="terminal-input" placeholder="type a command and press Enter" />
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: AI WORKSPACE -->
+      <aside class="right">
+        <div class="right-tabs">
+          <button class="right-tab active" data-tab="chat">💬 Chat</button>
+          <button class="right-tab" data-tab="architect">🧠 Architect</button>
+        </div>
+
+        <!-- CHAT TAB -->
+        <div class="right-panel active" id="tab-chat">
+          <div id="chat-messages" class="chat-messages">
+            <div class="chat-msg ai">Hi! I'm your AI pair-programmer. Ask me anything about your code, or describe what you want to build.</div>
+          </div>
+          <div class="chat-input-row">
+            <textarea id="chat-input" rows="2" placeholder="Ask a question, or describe a change and press Build..."></textarea>
+            <div class="chat-btn-col">
+              <button id="chat-send" class="btn-primary">Send</button>
+              <button id="chat-build" class="btn-primary btn-build" title="Let the AI edit your project files to do this">🔨 Build</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ARCHITECT TAB -->
+        <div class="right-panel" id="tab-architect">
+          <div class="architect-input">
+            <textarea id="architect-idea" rows="3" placeholder="Describe an app idea, e.g. a hostel management app for colleges"></textarea>
+            <button id="architect-generate" class="btn-primary">Generate Blueprint</button>
+          </div>
+          <div id="architect-result" class="architect-result"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- New Project modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <h2>New Project</h2>
+      <p>Describe your app idea. The AI will generate a small, runnable starter project into your workspace.</p>
+      <textarea id="modal-idea" rows="3" placeholder="e.g. a simple to-do list app"></textarea>
+      <div class="modal-actions">
+        <button id="modal-cancel" class="btn-ghost">Cancel</button>
+        <button id="modal-create" class="btn-primary">Create Project</button>
+      </div>
+      <p id="modal-status" class="modal-status"></p>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs/loader.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
